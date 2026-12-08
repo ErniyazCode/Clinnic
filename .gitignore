@@ -89,6 +89,7 @@ dist
 .DS_Store
 
 # Large media files (not for git)
+/media-originals/
 Фотки врачей/
 Врачи на хиро/
 *.HIF

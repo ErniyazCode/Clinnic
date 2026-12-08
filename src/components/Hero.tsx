@@ -74,7 +74,7 @@ const Hero = ({ data }: { data: any }) => {
                 </h2>
 
                 <p
-                    className="mt-6 max-w-[700px] whitespace-pre-line font-semibold leading-[1.6] text-slate-700"
+                    className="mt-6 max-w-prose whitespace-pre-line font-semibold leading-[1.6] text-slate-700"
                     style={{ fontSize: `clamp(14px, 1.5vw, 18px)` }}
                 >
                     {descriptionText}
@@ -83,7 +83,7 @@ const Hero = ({ data }: { data: any }) => {
                 <div className="mt-10 md:mt-14">
                     <a
                         href="#contact"
-                        className="inline-flex min-h-[64px] w-auto max-w-full items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#089fb6] to-[#11b8cd] px-14 py-4 text-[16px] md:text-[18px] font-extrabold text-white tracking-tighter shadow-[0_14px_34px_rgba(17,184,205,0.28)] transition-all duration-300 hover:brightness-105 hover:shadow-[0_20px_44px_rgba(17,184,205,0.34)] active:scale-[0.98] uppercase"
+                        className="inline-flex min-h-14 w-auto max-w-full items-center justify-center rounded-full bg-gradient-to-r from-[#007f94] to-[#00899e] px-6 py-4 text-center text-base font-extrabold text-white tracking-tight shadow-[0_14px_34px_rgba(17,184,205,0.28)] transition-all duration-300 hover:brightness-105 hover:shadow-[0_20px_44px_rgba(17,184,205,0.34)] active:scale-[0.98] uppercase md:min-h-16 md:whitespace-nowrap md:px-14 md:text-lg"
                     >
                         {buttonPrimary}
                     </a>

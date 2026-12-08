@@ -107,34 +107,34 @@ const ContactForm = ({ data, ui }: { data: any, ui?: any }) => {
     return (
         <section
             id="contact"
-            style={{ paddingTop: `${padding}px`, paddingBottom: `${padding}px` }}
-            className="bg-[#007f94]/5 overflow-hidden"
+            style={{ paddingBlock: `clamp(2rem, 8vw, ${padding}px)` }}
+            className="scroll-mt-16 bg-[#007f94]/5 overflow-hidden md:scroll-mt-28"
         >
             <div className="section-container">
-                <div className="bg-white rounded-[40px] shadow-2xl p-8 lg:p-20 overflow-hidden relative">
+                <div className="bg-white rounded-3xl sm:rounded-[40px] shadow-2xl p-4 sm:p-8 lg:p-20 overflow-hidden relative">
                     {/* Content */}
-                    <div className="grid lg:grid-cols-2 gap-16 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 relative z-10">
                         <div>
                             <span className="text-[#007f94] font-extrabold uppercase tracking-widest text-xs md:text-sm mb-6 block">{badge}</span>
                             <h2
                                 style={{ fontSize: `clamp(2rem, 5vw, ${titleSize}px)` }}
-                                className="font-extrabold text-[#0a1e2b] mb-6 leading-[1.1] tracking-tighter whitespace-pre-line"
+                                className="break-words font-extrabold text-[#0a1e2b] mb-4 md:mb-6 leading-[1.1] tracking-tighter whitespace-pre-line"
                             >
                                 <HighlightedText text={title} />
                             </h2>
                             <p
                                 style={{ fontSize: `${descSize}px` }}
-                                className="text-slate-500 mb-10 leading-relaxed whitespace-pre-line"
+                                className="text-slate-500 mb-5 md:mb-10 leading-relaxed whitespace-pre-line"
                             >
                                 <HighlightedText text={desc} />
                             </p>
-                            <div className="flex gap-4 items-center text-[#007f94] bg-[#007f94]/5 p-6 rounded-2xl border border-[#007f94]/10">
+                            <div className="flex gap-3 items-center text-[#007f94] bg-[#007f94]/5 p-3 md:p-6 rounded-2xl border border-[#007f94]/10">
                                 <div className="w-2 h-2 rounded-full bg-[#007f94] shrink-0" />
                                 <p className="font-medium">{uiForm.coordinator}</p>
                             </div>
                         </div>
 
-                        <div className="bg-slate-50 p-6 lg:p-12 rounded-3xl border border-slate-100 relative min-h-[400px]">
+                        <div className="bg-slate-50 p-3 sm:p-6 lg:p-12 rounded-3xl border border-slate-100 relative">
                             <AnimatePresence mode='wait'>
                                 {status === 'success' ? (
                                     <motion.div
@@ -142,7 +142,7 @@ const ContactForm = ({ data, ui }: { data: any, ui?: any }) => {
                                         initial={{ opacity: 0, scale: 0.9 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="absolute inset-0 flex flex-col items-center justify-center text-center p-8 bg-white rounded-3xl z-20 border border-[#007f94]/10 shadow-xl"
+                                        className="flex min-h-64 flex-col items-center justify-center text-center p-4 md:p-8 bg-white rounded-3xl border border-[#007f94]/10 shadow-xl"
                                     >
                                         <div className="w-20 h-20 bg-[#007f94]/10 text-[#007f94] rounded-full flex items-center justify-center mb-6">
                                             <Check size={40} />
@@ -160,20 +160,24 @@ const ContactForm = ({ data, ui }: { data: any, ui?: any }) => {
                                         className="space-y-6"
                                     >
                                         <div>
-                                            <label className="block text-sm font-semibold text-slate-700 mb-2 ml-1">{uiForm.nameLabel}</label>
+                                            <label htmlFor="booking-name" className="block text-sm font-semibold text-slate-700 mb-2 ml-1">{uiForm.nameLabel}</label>
                                             <input
                                                 type="text"
+                                                id="booking-name"
+                                                autoComplete="name"
                                                 required
                                                 value={name}
                                                 onChange={(e) => setName(e.target.value)}
                                                 placeholder={uiForm.namePlaceholder}
-                                                className="w-full px-6 py-4 rounded-xl bg-white border border-slate-200 focus:border-[#007f94] focus:ring-4 focus:ring-[#007f94]/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-300"
+                                                className="w-full px-3 sm:px-6 py-4 rounded-xl bg-white border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007f94] text-base font-medium text-slate-900 placeholder:text-slate-500"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-sm font-semibold text-slate-700 mb-2 ml-1">{uiForm.phoneLabel}</label>
+                                            <label htmlFor="booking-phone" className="block text-sm font-semibold text-slate-700 mb-2 ml-1">{uiForm.phoneLabel}</label>
                                             <input
                                                 type="tel"
+                                                id="booking-phone"
+                                                autoComplete="tel"
                                                 required
                                                 value={phoneInput}
                                                 onChange={(e) => handlePhoneChange(e.target.value)}
@@ -183,13 +187,13 @@ const ContactForm = ({ data, ui }: { data: any, ui?: any }) => {
                                                 }}
                                                 inputMode="tel"
                                                 placeholder="+7 700 000 00 00"
-                                                className="w-full px-6 py-4 rounded-xl bg-white border border-slate-200 focus:border-[#007f94] focus:ring-4 focus:ring-[#007f94]/20 outline-none transition-all font-medium text-slate-900 placeholder:text-slate-300"
+                                                className="w-full px-3 sm:px-6 py-4 rounded-xl bg-white border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007f94] text-base font-medium text-slate-900 placeholder:text-slate-500"
                                             />
                                         </div>
                                         <button
                                             type="submit"
                                             disabled={status === 'submitting'}
-                                            className="w-full py-5 bg-[#007f94] text-white font-semibold text-lg rounded-xl shadow-lg shadow-[#007f94]/30 hover:opacity-90 hover:shadow-[#007f94]/40 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed group"
+                                            className="w-full min-h-12 px-3 py-3 md:py-5 bg-[#007f94] text-white font-semibold text-base md:text-lg rounded-xl shadow-lg shadow-[#007f94]/30 hover:opacity-90 hover:shadow-[#007f94]/40 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed group"
                                         >
                                             {status === 'submitting' ? (
                                                 <>
@@ -197,7 +201,7 @@ const ContactForm = ({ data, ui }: { data: any, ui?: any }) => {
                                                 </>
                                             ) : (
                                                 <>
-                                                    {buttonText} <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                                                    {buttonText} <ArrowRight size={20} className="shrink-0 group-hover:translate-x-1 transition-transform" />
                                                 </>
                                             )}
                                         </button>

@@ -37,7 +37,7 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
     return (
         <section
             id="process"
-            style={{ paddingTop: `${padding}px`, paddingBottom: `${padding}px` }}
+            style={{ paddingBlock: `clamp(2.5rem, 10vw, ${padding}px)` }}
             className="relative bg-white overflow-hidden"
         >
             <div className="container mx-auto px-4 md:px-6">
@@ -49,8 +49,8 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                             <span className="h-[1px] w-9 md:w-10 bg-[#007f94]/60" />
                         </div>
                         <h2
-                            style={{ fontSize: `${titleSize}px` }}
-                            className="font-extrabold text-[#0a1e2b] leading-[1.1] tracking-tighter whitespace-pre-line text-[clamp(1.75rem,5vw,1000px)] mb-4 md:mb-6"
+                            style={{ fontSize: `clamp(1.75rem, 6.5vw, ${titleSize}px)` }}
+                            className="break-words font-extrabold text-[#0a1e2b] leading-[1.1] tracking-tighter whitespace-pre-line mb-4 md:mb-6"
                         >
                             <HighlightedText text={title} />
                         </h2>
@@ -59,7 +59,7 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
 
                 <div className="relative max-w-5xl mx-auto py-2 md:py-6">
                     {/* Vertical connecting line using SVG from bottom to top */}
-                    <div className="absolute left-[3.5rem] md:left-1/2 top-0 bottom-0 w-1 md:-ml-0.5 z-0" style={{ transform: 'scale(1, -1)' }}>
+                    <div className="absolute left-[1.375rem] md:left-1/2 top-0 bottom-0 w-1 md:-ml-0.5 z-0" style={{ transform: 'scale(1, -1)' }}>
                         <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 4 100">
                             <motion.path
                                 d="M 2 0 L 2 100"
@@ -81,7 +81,7 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                         </svg>
                     </div>
 
-                    <div className="space-y-16 md:space-y-24 relative z-10 flex flex-col">
+                    <div className="space-y-6 md:space-y-24 relative z-10 flex flex-col">
                         {(steps || []).map((step: any, index: number) => {
                             // Reverse color and icon assignments to match the original logical order 
                             // even though array is reversed in JSON to appear bottom-to-top.
@@ -97,17 +97,17 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                                 <FadeIn key={index} delay={animationDelay} direction="up" className="relative group">
                                     <div className={`flex flex-col md:flex-row items-center ${isEven ? 'md:flex-row-reverse' : ''}`}>
 
-                                        <div className="flex-1 w-full pl-28 md:pl-12 md:pr-12 text-left">
-                                            <div className={`bg-white p-6 md:p-8 rounded-[2rem] shadow-xl shadow-blue-900/5 group-hover:shadow-[#007f94]/10 transition-all duration-300 border border-slate-100 relative ${isEven ? 'md:text-left' : 'md:text-right'}`}>
+                                        <div className="flex-1 min-w-0 w-full pl-16 md:pl-12 md:pr-12 text-left">
+                                            <div className={`bg-white p-4 md:p-8 rounded-[2rem] shadow-xl shadow-blue-900/5 group-hover:shadow-[#007f94]/10 transition-all duration-300 border border-slate-100 relative ${isEven ? 'md:text-left' : 'md:text-right'}`}>
                                                 <h3
-                                                    style={{ fontSize: `${stepTitleSize}px` }}
-                                                    className="font-semibold text-[#0a1e2b] mb-3 group-hover:text-[#007f94] transition-colors"
+                                                    style={{ fontSize: `clamp(1.125rem, 3.5vw, ${stepTitleSize}px)` }}
+                                                    className="break-words font-semibold text-[#0a1e2b] mb-3 group-hover:text-[#007f94] transition-colors"
                                                 >
                                                     {step.title}
                                                 </h3>
                                                 <p
                                                     style={{ fontSize: `${stepDescSize}px` }}
-                                                    className="text-slate-500 leading-relaxed font-medium"
+                                                    className="break-words text-slate-500 leading-relaxed font-medium"
                                                 >
                                                     {step.desc}
                                                 </p>
@@ -119,10 +119,10 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                                             </div>
                                         </div>
 
-                                        <div className="absolute left-6 md:static md:mx-auto md:my-0 flex-shrink-0 z-10">
-                                            <div className={`w-16 h-16 md:w-24 md:h-24 ${color} rounded-full flex items-center justify-center relative transition-transform duration-500 group-hover:scale-110 shadow-lg shadow-blue-900/10 border-[6px] border-white`}>
-                                                <Icon className="w-8 h-8 md:w-10 md:h-10" strokeWidth={1.5} />
-                                                <div className="absolute -top-2 -right-2 md:-top-1 md:-right-2 w-7 h-7 md:w-9 md:h-9 bg-[#0a1e2b] text-white rounded-full flex items-center justify-center font-semibold text-xs md:text-sm border-2 border-white shadow-md">
+                                        <div className="absolute left-0 md:static md:mx-auto md:my-0 flex-shrink-0 z-10">
+                                            <div className={`size-12 md:size-24 ${color} rounded-full flex items-center justify-center relative transition-transform duration-500 group-hover:scale-110 shadow-lg shadow-blue-900/10 border-4 md:border-[6px] border-white`}>
+                                                <Icon className="size-6 md:size-10" strokeWidth={1.5} />
+                                                <div className="absolute -top-2 -right-2 md:-top-1 md:-right-2 size-6 md:size-9 bg-[#0a1e2b] text-white rounded-full flex items-center justify-center font-semibold text-xs md:text-sm border-2 border-white shadow-md">
                                                     {step.num}
                                                 </div>
                                             </div>
@@ -141,7 +141,7 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                     direction="up"
                     delay={0.2}
                     duration={0.7}
-                    className="relative bg-[#0a1e2b] rounded-2xl md:rounded-[4rem] overflow-hidden p-8 md:p-10 lg:p-20 mt-20"
+                    className="relative bg-[#0a1e2b] rounded-2xl md:rounded-[4rem] overflow-hidden p-5 md:p-10 lg:p-20 mt-10 md:mt-20"
                 >
                     {/* Background graphics */}
                     <div className="absolute top-0 right-0 w-full h-full pointer-events-none">
@@ -149,9 +149,9 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                         <div className="absolute bottom-[-20%] left-[-10%] w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-blue-500/10 rounded-full blur-[50px] md:blur-[100px]" />
                     </div>
 
-                    <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-                        <div className="text-center lg:text-left">
-                            <h3 className="text-3xl md:text-5xl font-black text-white mb-6 leading-[1.1] tracking-tighter whitespace-pre-line">
+                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div className="min-w-0 text-center lg:text-left">
+                            <h3 className="text-2xl sm:text-3xl md:text-5xl font-black text-white mb-6 leading-[1.1] tracking-tighter whitespace-pre-line [overflow-wrap:anywhere]">
                                 <HighlightedText text={ctaTitle} />
                             </h3>
                             <p className="text-slate-400 font-medium mb-10 md:mb-12 max-w-2xl mx-auto lg:mx-0 leading-relaxed whitespace-pre-line">
@@ -162,9 +162,9 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                                 <Magnetic>
                                     <a
                                         href="#contact"
-                                        className="inline-flex items-center gap-2 px-10 py-5 bg-[#007f94] text-white font-semibold rounded-full shadow-2xl hover:scale-105 transition-all text-lg"
+                                        className="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-3 md:px-10 md:py-5 bg-[#007f94] text-white font-semibold rounded-full shadow-2xl hover:scale-105 transition-all text-base md:text-lg"
                                     >
-                                        {ctaButton} <ArrowRight size={20} />
+                                        {ctaButton} <ArrowRight size={20} className="shrink-0" />
                                     </a>
                                 </Magnetic>
                             </div>
@@ -172,7 +172,7 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                                 {ctaContactLabel}{' '}
                                 <a
                                     href={`mailto:${ctaContactEmail}`}
-                                    className="text-white underline decoration-[#007f94] decoration-2 underline-offset-4 transition-colors hover:text-[#7ee7f4]"
+                                    className="break-words text-white underline decoration-[#007f94] decoration-2 underline-offset-4 transition-colors hover:text-[#7ee7f4]"
                                 >
                                     {ctaContactEmail}
                                 </a>
@@ -180,14 +180,14 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                         </div>
 
                         {/* Partners Display on Right */}
-                        <div className="relative flex flex-col items-center">
+                        <div className="relative flex min-w-0 flex-col items-center">
                             <div className="mb-10 flex items-center gap-3">
                                 <div className="h-[1px] w-8 bg-white" />
                                 <span className="text-white font-semibold uppercase tracking-[0.2em] text-[10px] md:text-xs">{ui?.partners?.title || 'Наши партнеры'}</span>
                                 <div className="h-[1px] w-8 bg-white" />
                             </div>
 
-                            <div className="grid grid-cols-2 gap-6 md:gap-10 items-center justify-items-center max-w-[400px] md:max-w-[600px] mx-auto">
+                            <div className="grid w-full max-w-[17.5rem] grid-cols-2 gap-3 md:w-auto md:max-w-[600px] md:gap-10 items-center justify-items-center mx-auto">
                                 {partnersList.map((partner, index) => (
                                     <motion.div
                                         key={index}
@@ -195,9 +195,9 @@ const ProcessBlock = ({ data, ui }: { data: any, ui?: any }) => {
                                         whileInView={{ opacity: 1, scale: 1 }}
                                         viewport={{ once: true }}
                                         transition={{ delay: index * 0.1 }}
-                                        className={`relative group ${partner.name === 'AXA' ? 'col-span-2 flex justify-center -my-2 md:-my-4 z-10' : ''}`}
+                                        className={`relative group w-full max-w-32 md:w-auto md:max-w-none ${partner.name === 'AXA' ? 'col-span-2 flex justify-center md:-my-4 z-10' : ''}`}
                                     >
-                                        <div className="w-32 h-32 md:w-44 md:h-44 rounded-full bg-white p-2 md:p-4 flex items-center justify-center shadow-xl overflow-hidden border border-white/10 transition-transform duration-500 hover:scale-105">
+                                        <div className="aspect-square w-full md:w-44 rounded-full bg-white p-2 md:p-4 flex items-center justify-center shadow-xl overflow-hidden border border-white/10 transition-transform duration-500 hover:scale-105">
                                             <img
                                                 src={partner.logo}
                                                 alt={partner.name}

@@ -14,6 +14,7 @@ const TEAM_ORDER = [
     'tatiana-pivovarova', // Dr Tatyana
     'aigerim-endocrinologist',
     '1771185953154', // Tunahan
+    'fariza-pediatrician',
     '1771185820057', // Kamila
     '1771185819924', // Dr Irada (ultrasound)
     '1771586347337', // Hayriye
@@ -27,6 +28,15 @@ const TEAM_ORDER = [
 
 const NEW_TEAM_MEMBERS: Record<TeamLanguage, Record<string, any>> = {
     ru: {
+        'fariza-pediatrician': {
+            id: 'fariza-pediatrician',
+            name: 'Доктор Фариза',
+            role: 'Педиатр',
+            years: '—',
+            practice: 'Reactive',
+            bio: 'Описание скоро появится.',
+            image: ''
+        },
         'aigerim-endocrinologist': {
             id: 'aigerim-endocrinologist',
             name: 'Айгерим Сейдинова',
@@ -57,6 +67,15 @@ const NEW_TEAM_MEMBERS: Record<TeamLanguage, Record<string, any>> = {
         },
     },
     en: {
+        'fariza-pediatrician': {
+            id: 'fariza-pediatrician',
+            name: 'Dr Fariza',
+            role: 'Pediatrician',
+            years: '—',
+            practice: 'Reactive',
+            bio: 'Description coming soon.',
+            image: ''
+        },
         'aigerim-endocrinologist': {
             id: 'aigerim-endocrinologist',
             name: 'Aigerim Seydinova',
@@ -87,6 +106,15 @@ const NEW_TEAM_MEMBERS: Record<TeamLanguage, Record<string, any>> = {
         },
     },
     kz: {
+        'fariza-pediatrician': {
+            id: 'fariza-pediatrician',
+            name: 'Дәрігер Фариза',
+            role: 'Педиатр',
+            years: '—',
+            practice: 'Reactive',
+            bio: 'Сипаттама жақында қосылады.',
+            image: ''
+        },
         'aigerim-endocrinologist': {
             id: 'aigerim-endocrinologist',
             name: 'Айгерім Сейдинова',
@@ -133,7 +161,7 @@ const DoctorPhoto = ({ doctor, className = '' }: { doctor: any; className?: stri
 
     if (!imageSource || hasError) {
         return (
-            <div
+            <span
                 role="img"
                 aria-label={`Фотография ${doctor.name || 'врача'} недоступна`}
                 className="absolute inset-0 flex items-center justify-center bg-slate-100 text-[#007f94]"
@@ -141,7 +169,7 @@ const DoctorPhoto = ({ doctor, className = '' }: { doctor: any; className?: stri
                 <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-2xl font-bold shadow-sm">
                     {initials}
                 </span>
-            </div>
+            </span>
         );
     }
 
@@ -222,7 +250,7 @@ const Doctors = ({ data, ui, language = 'ru' }: { data: any, ui?: any, language?
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-8 mb-10 md:mb-16">
                     {visibleItems.map((doc: any, i: number) => (
                         <motion.div
-                            key={i}
+                            key={doc.id}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-20px" }}
@@ -230,18 +258,20 @@ const Doctors = ({ data, ui, language = 'ru' }: { data: any, ui?: any, language?
                             className="group flex flex-col items-center text-center w-full"
                         >
                             {/* Image Container */}
-                            <div
+                            <button
+                                type="button"
                                 onClick={() => setSelectedDoctor(doc)}
-                                className="w-full aspect-[4/5] md:aspect-[3/4] mb-3 md:mb-8 overflow-hidden rounded-[1.2rem] md:rounded-[2.5rem] bg-[#F3F3F3] relative shadow-sm md:shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                aria-label={`${ui?.directions?.moreInfo || 'Подробнее'} · ${doc.name}`}
+                                className="w-full aspect-[4/5] md:aspect-[3/4] mb-3 md:mb-8 overflow-hidden rounded-[1.2rem] md:rounded-[2.5rem] bg-[#F3F3F3] relative shadow-sm md:shadow-md hover:shadow-2xl transition-shadow duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007f94]"
                             >
                                 {doc.image ? (
                                     <DoctorPhoto
                                         doctor={doc}
                                         className={`w-full h-full object-cover object-top transition-transform duration-700 ease-out ${
                                             doc.id === 'tatiana-pivovarova'
-                                                ? 'object-contain scale-[1.43] translate-y-[100px] group-hover:scale-[1.5]'
+                                                ? 'object-contain scale-[1.43] translate-y-[16%] md:translate-y-[100px] group-hover:scale-[1.5]'
                                                 : doc.id === '1771185819338'
-                                                ? 'object-contain scale-[1.36] translate-y-[100px] group-hover:scale-[1.43]'
+                                                ? 'object-contain scale-[1.36] translate-y-[16%] md:translate-y-[100px] group-hover:scale-[1.43]'
                                                 : doc.image === '/d2.png' 
                                                 ? 'scale-[1.375] translate-y-[30px] group-hover:scale-[1.49]' 
                                                 : 'group-hover:scale-110'
@@ -249,25 +279,27 @@ const Doctors = ({ data, ui, language = 'ru' }: { data: any, ui?: any, language?
                                     />
                                 ) : <DoctorPhoto doctor={doc} />}
                                 {/* Hover Overlay */}
-                                <div className="absolute inset-0 bg-[#007f94]/0 group-hover:bg-[#007f94]/15 transition-all duration-500 flex items-center justify-center">
-                                    <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full text-[10px] md:text-xs font-semibold uppercase tracking-widest text-[#007f94] shadow-xl opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500">
-                                          {ui.directions?.moreInfo || 'Подробнее'}
-                                    </div>
-                                </div>
-                                <div className="absolute top-2 right-2 md:top-4 md:right-4 bg-white/90 backdrop-blur-md px-2 py-1 md:px-3 md:py-1.5 rounded-full text-[7px] md:text-xs font-semibold uppercase tracking-wider text-slate-900 shadow-sm transition-all duration-300">
-                                    {doc.years}
-                                </div>
-                            </div>
+                                <span className="absolute inset-0 flex items-end justify-center pb-2 transition-colors group-hover:bg-[#007f94]/15 md:items-center md:pb-0">
+                                    <span className="rounded-full bg-white/95 px-2.5 py-1.5 text-[10px] font-semibold text-[#007080] shadow-md transition-opacity md:px-4 md:py-2 md:text-xs md:uppercase md:tracking-widest md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
+                                        {ui?.directions?.moreInfo || 'Подробнее'}
+                                    </span>
+                                </span>
+                                {doc.years && doc.years !== '—' && (
+                                    <span className="absolute right-2 top-2 max-w-[calc(100%-1rem)] rounded-full bg-white/95 px-2 py-1 text-[9px] font-semibold uppercase text-slate-900 shadow-sm md:right-4 md:top-4 md:px-3 md:py-1.5 md:text-xs md:tracking-wider">
+                                        {doc.years}
+                                    </span>
+                                )}
+                            </button>
 
                             <h3
                                 style={{ fontSize: `clamp(14px, 4.5vw, ${cardTitleSize}px)` }}
-                                className="font-semibold text-slate-900 mb-0.5 md:mb-2 leading-tight"
+                                className="break-words max-w-full font-semibold text-slate-900 mb-0.5 md:mb-2 leading-tight"
                             >
                                 {doc.name}
                             </h3>
                             <p
                                 style={{ fontSize: `clamp(10px, 3.5vw, ${cardDescSize}px)` }}
-                                className="text-[#007f94] font-medium mb-2 md:mb-4 leading-tight"
+                                className="break-words max-w-full text-[#007f94] font-medium mb-2 md:mb-4 leading-tight"
                             >
                                 {doc.role}
                             </p>
@@ -282,10 +314,10 @@ const Doctors = ({ data, ui, language = 'ru' }: { data: any, ui?: any, language?
                             <div className="mt-auto pt-2 pb-2">
                                 <a
                                     href="#contact"
-                                    className="group/btn relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] md:text-sm font-semibold text-[#007f94] transition-all duration-300 hover:bg-[#007f94] hover:text-white border border-[#007f94]/20 hover:border-[#007f94] overflow-hidden"
+                                    className="group/btn relative inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border border-[#007f94]/25 px-3 py-2 text-xs font-semibold text-[#007f94] transition-colors hover:bg-[#007f94] hover:text-white sm:px-5 md:text-sm"
                                 >
                                     <span className="relative z-10">{ui?.navbar?.cta || 'Записаться'}</span>
-                                    <ArrowUpRight size={14} className="relative z-10 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                                    <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
                                 </a>
                             </div>
                         </motion.div>
@@ -320,25 +352,30 @@ const Doctors = ({ data, ui, language = 'ru' }: { data: any, ui?: any, language?
                             initial={{ opacity: 0, scale: 0.9, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                            className="relative w-full max-w-4xl bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row pointer-events-auto max-h-[90vh]"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="doctor-profile-name"
+                            className="relative w-full max-w-4xl bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row pointer-events-auto max-h-[90dvh]"
                         >
                             {/* Close Button */}
                             <button
+                                type="button"
+                                aria-label={ui?.footer?.modalClose || 'Закрыть'}
                                 onClick={() => setSelectedDoctor(null)}
-                                className="absolute top-4 right-4 md:top-8 md:right-8 z-20 w-10 h-10 md:w-12 md:h-12 bg-slate-100 hover:bg-[#007f94] text-slate-500 hover:text-white rounded-full flex items-center justify-center transition-all duration-300 shadow-sm"
+                                className="absolute top-4 right-4 md:top-8 md:right-8 z-20 size-11 md:size-12 bg-slate-100 hover:bg-[#007f94] text-slate-500 hover:text-white rounded-full flex items-center justify-center transition-colors duration-300 shadow-sm"
                             >
                                 <X size={20} />
                             </button>
 
                             {/* Image Part */}
-                            <div className="w-full md:w-[40%] aspect-[4/5] md:aspect-auto relative bg-[#F3F3F3]">
+                            <div className="relative aspect-[4/5] max-h-[38dvh] w-full shrink-0 overflow-hidden bg-[#F3F3F3] md:aspect-auto md:max-h-none md:w-[40%]">
                                 <DoctorPhoto
                                     doctor={selectedDoctor}
                                     className={`absolute inset-0 w-full h-full object-cover object-top ${
                                         selectedDoctor.id === 'tatiana-pivovarova'
-                                            ? 'object-contain scale-[1.38] translate-y-[100px]'
+                                            ? 'object-contain scale-[1.38] translate-y-[16%] md:translate-y-[100px]'
                                             : selectedDoctor.id === '1771185819338'
-                                            ? 'object-contain scale-[1.36] translate-y-[100px]'
+                                            ? 'object-contain scale-[1.36] translate-y-[16%] md:translate-y-[100px]'
                                             : selectedDoctor.id === '1771185939569'
                                             ? 'scale-[1.375] translate-y-[30px]'
                                             : ''
@@ -348,10 +385,10 @@ const Doctors = ({ data, ui, language = 'ru' }: { data: any, ui?: any, language?
                             </div>
 
                             {/* Text Part */}
-                            <div className="w-full md:w-[60%] p-6 md:p-12 overflow-y-auto custom-scrollbar bg-white">
+                            <div className="min-h-0 w-full overflow-y-auto overscroll-contain bg-white p-5 custom-scrollbar md:w-[60%] md:p-12">
                                 <div className="mb-8">
                                     <span className="text-[#007f94] text-[10px] md:text-xs font-black uppercase tracking-[0.2em] mb-2 block">{badge}</span>
-                                    <h2 className="text-2xl md:text-4xl font-semibold text-slate-900 leading-tight mb-2 uppercase tracking-tighter">
+                                    <h2 id="doctor-profile-name" className="break-words text-2xl md:text-4xl font-semibold text-slate-900 leading-tight mb-2 uppercase tracking-tighter">
                                         {selectedDoctor.name}
                                     </h2>
                                     <div className="flex flex-wrap items-center gap-3">

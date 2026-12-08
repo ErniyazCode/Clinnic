@@ -1,0 +1,34 @@
+.intro-video-feature {
+  background: radial-gradient(ellipse at 85% 8%, #087887 0%, transparent 55%), #0a3944;
+}
+
+.intro-video-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #9cf2ef;
+}
+
+.intro-video-seek::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0;
+  border-radius: 50%;
+  background: #9cf2ef;
+}
+
+.intro-video-seek:disabled {
+  opacity: 0;
+}
+
+.intro-video-player:fullscreen {
+  max-width: none;
+  border-radius: 0;
+}
+
+.intro-video-player:fullscreen .intro-video-stage {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}

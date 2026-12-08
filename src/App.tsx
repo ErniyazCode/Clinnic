@@ -4,6 +4,7 @@ import { Settings } from 'lucide-react';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import IntroVideo from './components/IntroVideo';
 import ValueBlock from './components/ValueBlock';
 import ProcessBlock from './components/ProcessBlock';
 import Doctors from './components/Doctors';
@@ -77,7 +78,12 @@ function App() {
                 {Array.isArray(content?.sectionsOrder) && content.sectionsOrder.map((sectionId: string) => {
                     const Component = componentsMap[sectionId];
                     if (!Component || sectionId === 'footer' || sectionId === 'contact') return null;
-                    return <Component key={sectionId} data={content[sectionId] || {}} ui={content.ui} language={language} />;
+                    return (
+                        <React.Fragment key={sectionId}>
+                            <Component data={content[sectionId] || {}} ui={content.ui} language={language} />
+                            {sectionId === 'hero' && <IntroVideo key={language} language={language} />}
+                        </React.Fragment>
+                    );
                 })}
             </main>
 

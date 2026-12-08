@@ -21,13 +21,20 @@ const getInitials = (author: string) => {
     return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 };
 
-const Reviews = ({ data }: { data: any }) => {
+const navigationLabels = {
+    ru: ['Предыдущий отзыв', 'Следующий отзыв'],
+    en: ['Previous review', 'Next review'],
+    kz: ['Алдыңғы пікір', 'Келесі пікір'],
+};
+
+const Reviews = ({ data, language = 'ru' }: { data: any; language?: keyof typeof navigationLabels }) => {
     const [cardsPerView, setCardsPerView] = useState<number>(getCardsPerView());
     const [current, setCurrent] = useState(0);
     const [withTransition, setWithTransition] = useState(true);
     const [openedReview, setOpenedReview] = useState<any>(null);
-    const touchStartX = useRef<number | null>(null);
+    const touchStart = useRef<{ x: number; y: number } | null>(null);
     const wheelLockUntil = useRef<number>(0);
+    const [previousLabel, nextLabel] = navigationLabels[language];
 
     const d = {
         badge: 'Отзывы пациентов',
@@ -102,29 +109,29 @@ const Reviews = ({ data }: { data: any }) => {
         const now = Date.now();
         if (now < wheelLockUntil.current) return;
 
-        const primaryDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        if (Math.abs(primaryDelta) < 8) return;
-
-        e.preventDefault();
+        if (Math.abs(e.deltaX) < 8 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         wheelLockUntil.current = now + 350;
 
-        if (primaryDelta > 0) goNext();
+        if (e.deltaX > 0) goNext();
         else goPrev();
     };
 
     const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-        touchStartX.current = e.touches[0]?.clientX ?? null;
+        const touch = e.touches[0];
+        touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
     };
 
     const onTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-        if (touchStartX.current === null || items.length <= 1) return;
-        const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-        const diff = touchStartX.current - endX;
-        if (Math.abs(diff) > 45) {
-            if (diff > 0) goNext();
+        const start = touchStart.current;
+        touchStart.current = null;
+        const touch = e.changedTouches[0];
+        if (!start || !touch || items.length <= 1) return;
+        const dx = start.x - touch.clientX;
+        const dy = start.y - touch.clientY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx > 0) goNext();
             else goPrev();
         }
-        touchStartX.current = null;
     };
 
     const canMove = items.length > 1;
@@ -151,8 +158,8 @@ const Reviews = ({ data }: { data: any }) => {
                         <span className="h-[1px] w-8 bg-[#007f94]" />
                     </div>
                     <h2
-                        style={{ fontSize: `${d.titleSize}px` }}
-                        className="font-extrabold text-[#0a1e2b] leading-[1.1] tracking-tighter mb-6 whitespace-pre-line text-[clamp(1.75rem,5vw,1000px)]"
+                        style={{ fontSize: `clamp(1.75rem, 7vw, ${d.titleSize}px)` }}
+                        className="break-words font-extrabold text-[#0a1e2b] leading-[1.1] tracking-tighter mb-6 whitespace-pre-line"
                     >
                         <HighlightedText text={d.title} />
                     </h2>
@@ -170,7 +177,7 @@ const Reviews = ({ data }: { data: any }) => {
                             onClick={goPrev}
                             disabled={!canMove}
                             className="pointer-events-auto w-14 h-14 rounded-full border border-[#007f94]/20 bg-white/95 backdrop-blur-sm text-[#0a1e2b] disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#007f94] hover:bg-[#007f94] hover:text-white transition-all shadow-xl"
-                            aria-label="Previous"
+                            aria-label={previousLabel}
                         >
                             <ChevronLeft className="mx-auto" size={24} />
                         </button>
@@ -181,17 +188,18 @@ const Reviews = ({ data }: { data: any }) => {
                             onClick={goNext}
                             disabled={!canMove}
                             className="pointer-events-auto w-14 h-14 rounded-full border border-[#007f94]/20 bg-white/95 backdrop-blur-sm text-[#0a1e2b] disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#007f94] hover:bg-[#007f94] hover:text-white transition-all shadow-xl"
-                            aria-label="Next"
+                            aria-label={nextLabel}
                         >
                             <ChevronRight className="mx-auto" size={24} />
                         </button>
                     </div>
 
                     <div
-                        className="overflow-hidden cursor-grab active:cursor-grabbing pb-5"
+                        className="overflow-hidden touch-pan-y pb-2 md:pb-5"
                         onWheel={onWheelMove}
                         onTouchStart={onTouchStart}
                         onTouchEnd={onTouchEnd}
+                        onTouchCancel={() => { touchStart.current = null; }}
                     >
                         <div
                             className={`flex ${withTransition ? 'transition-transform duration-500 ease-out' : ''}`}
@@ -202,11 +210,13 @@ const Reviews = ({ data }: { data: any }) => {
                                 const isLong = text.length > 320;
                                 const preview = isLong ? `${text.slice(0, 320).trim()}...` : text;
                                 const initials = getInitials(review.author);
+                                const visible = idx >= current && idx < current + cardsPerView;
 
                                 return (
                                     <div
                                         key={review.__virtualKey || `${review.id || 'review'}-${idx}`}
                                         className="shrink-0 px-2 md:px-3 pt-1 pb-2"
+                                        aria-hidden={!visible}
                                         style={{ width: `${100 / cardsPerView}%` }}
                                     >
                                         <motion.article
@@ -236,16 +246,17 @@ const Reviews = ({ data }: { data: any }) => {
                                                 </div>
                                             </div>
 
-                                            <div className="rounded-2xl bg-white/80 border border-slate-100 p-4 mb-5 h-[170px] overflow-hidden backdrop-blur-sm">
-                                                <p className="text-slate-600 text-sm leading-relaxed whitespace-pre-line">{preview}</p>
+                                            <div className="rounded-2xl bg-white/80 border border-slate-100 p-4 mb-5 min-h-[170px] backdrop-blur-sm">
+                                                <p className="break-words text-slate-600 text-sm leading-relaxed whitespace-pre-line">{preview}</p>
                                             </div>
 
                                             <div className="mt-auto space-y-3">
-                                                <div className="h-[42px]">
+                                                <div className="min-h-0 md:min-h-11">
                                                     {isLong && (
                                                         <button
                                                             onClick={() => setOpenedReview(review)}
-                                                            className="w-full px-4 py-2.5 rounded-full border border-slate-200 text-slate-700 text-sm font-semibold hover:border-[#007f94] hover:text-[#007f94] transition"
+                                                            tabIndex={visible ? undefined : -1}
+                                                            className="min-h-11 w-full px-4 py-2.5 rounded-full border border-slate-200 text-slate-700 text-sm font-semibold hover:border-[#007f94] hover:text-[#007f94] transition"
                                                         >
                                                             {d.readFullText}
                                                         </button>
@@ -256,6 +267,7 @@ const Reviews = ({ data }: { data: any }) => {
                                                     href={review.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
+                                                    tabIndex={visible ? undefined : -1}
                                                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#007f94] text-white text-sm font-semibold hover:bg-[#005a69] transition"
                                                 >
                                                     {d.buttonText}
@@ -273,7 +285,18 @@ const Reviews = ({ data }: { data: any }) => {
                 </div>
 
                 {items.length > 1 && (
-                    <div className="flex items-center justify-center gap-2 mt-6">
+                    <div className="mt-4 flex items-center justify-center gap-4 md:hidden">
+                        <button type="button" onClick={goPrev} aria-label={previousLabel} className="grid size-11 place-items-center rounded-full border border-[#007f94]/25 bg-white text-[#007080]">
+                            <ChevronLeft aria-hidden="true" size={20} />
+                        </button>
+                        <span aria-live="polite" className="min-w-14 text-center text-sm font-semibold tabular-nums text-slate-700">{activeDot + 1} / {items.length}</span>
+                        <button type="button" onClick={goNext} aria-label={nextLabel} className="grid size-11 place-items-center rounded-full border border-[#007f94]/25 bg-white text-[#007080]">
+                            <ChevronRight aria-hidden="true" size={20} />
+                        </button>
+                    </div>
+                )}
+                {items.length > 1 && (
+                    <div className="mt-6 hidden flex-wrap items-center justify-center gap-2 md:flex">
                         {items.map((_: any, idx: number) => (
                             <button
                                 key={`dot-${idx}`}

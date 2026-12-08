@@ -87,7 +87,7 @@ const WhyDifferent = ({ data, ui }: { data: any, ui?: any }) => {
 
                     {/* Content Side */}
                     <div className="w-full lg:w-1/2 order-2 lg:order-2">
-                        <FadeIn direction="left" duration={0.8}>
+                        <FadeIn direction="up" duration={0.8}>
                             <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-8">
                                 <div className="h-[1px] w-8 md:w-12 bg-[#007f94]" />
                                 <span className="text-[#007f94] font-extrabold uppercase tracking-widest text-xs md:text-sm">{badge}</span>
@@ -106,7 +106,7 @@ const WhyDifferent = ({ data, ui }: { data: any, ui?: any }) => {
                                     return (
                                         <FadeIn
                                             key={i}
-                                            direction="left"
+                                            direction="up"
                                             delay={i * 0.1}
                                             style={{}}
                                             className="flex gap-4 md:gap-6 group"
@@ -114,7 +114,7 @@ const WhyDifferent = ({ data, ui }: { data: any, ui?: any }) => {
                                             <div className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-lg md:rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-[#007f94] group-hover:bg-[#007f94] group-hover:text-white transition-all duration-300">
                                                 <Icon size={20} className="md:w-6 md:h-6" strokeWidth={1.5} />
                                             </div>
-                                            <div>
+                                            <div className="min-w-0 break-words">
                                                 <h3 className="text-sm md:text-lg font-semibold text-slate-900 mb-1 md:mb-1 group-hover:text-[#007f94] transition-colors uppercase tracking-tight">
                                                     <HighlightedText text={fact.text} />
                                                 </h3>

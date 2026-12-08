@@ -34,7 +34,7 @@ const ValueBlock = ({ data }: { data: any }) => {
             <div className="section-container relative z-10">
                 <div className="max-w-4xl mx-auto text-center mb-16 md:mb-20">
                     <FadeIn direction="up">
-                        <div className="flex justify-center gap-1.5 md:gap-3 lg:gap-4 mb-6 md:mb-8 py-5 px-8 md:py-6 md:px-12 rounded-full bg-slate-50 border border-slate-100 max-w-fit mx-auto shadow-sm">
+                        <div className="flex justify-center gap-1 md:gap-3 lg:gap-4 mb-6 md:mb-8 py-4 px-3 md:py-6 md:px-12 rounded-full bg-slate-50 border border-slate-100 w-fit max-w-full mx-auto shadow-sm">
                             {[...Array(10)].map((_, i) => (
                                 <User
                                     key={i}
@@ -68,18 +68,18 @@ const ValueBlock = ({ data }: { data: any }) => {
                 </div>
 
                 {/* Methods Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
                     {methods.map((item: any, index: number) => {
                         const Icon = ICON_POOL[item.icon] || ICON_POOL.Activity;
                         return (
                             <FadeIn key={index} delay={0.2 + index * 0.1} direction="up">
-                                <div className="h-full p-8 md:p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 hover:border-[#007f94]/30 hover:bg-white hover:shadow-2xl hover:shadow-[#007f94]/10 transition-all duration-500 group relative">
+                                <div className="h-full p-5 md:p-10 rounded-[2.5rem] bg-slate-50 border border-slate-100 hover:border-[#007f94]/30 hover:bg-white hover:shadow-2xl hover:shadow-[#007f94]/10 transition-all duration-500 group relative">
                                     <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#007f94] mb-8 shadow-sm group-hover:scale-110 group-hover:bg-[#007f94] group-hover:text-white transition-all duration-500">
                                         <Icon size={32} strokeWidth={1.5} />
                                     </div>
                                     <h3
                                         style={{ fontSize: `${methodTitleSize}px` }}
-                                        className="font-black text-[#0a1e2b] mb-4 tracking-tight group-hover:text-[#007f94] transition-colors"
+                                        className="break-words font-black text-[#0a1e2b] mb-4 tracking-tight group-hover:text-[#007f94] transition-colors"
                                     >
                                         <HighlightedText text={item.title} />
                                     </h3>

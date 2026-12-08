@@ -40,14 +40,14 @@ const Footer = ({ data, ui }: { data: any, ui?: any }) => {
     const modalBody = openedModal === 'agreement' ? uiData.agreementBody : uiData.privacyBody;
 
     return (
-        <footer className="bg-slate-900 pt-24 pb-12 text-white overflow-hidden">
+        <footer className="bg-slate-900 pt-12 pb-8 md:pt-24 md:pb-12 text-white overflow-hidden">
             <div className="section-container">
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="grid lg:grid-cols-12 gap-16 mb-20"
+                    className="grid lg:grid-cols-12 gap-8 md:gap-16 mb-10 md:mb-20"
                 >
                     <div className="lg:col-span-8">
                         <div className="flex items-center gap-3 mb-8">
@@ -60,10 +60,11 @@ const Footer = ({ data, ui }: { data: any, ui?: any }) => {
                         <p className="text-slate-400 text-lg leading-relaxed max-w-sm mb-10">
                             {uiData.tagline}
                         </p>
-                        <div className="flex gap-6">
+                        <div className="flex flex-wrap gap-3 md:gap-6">
                             <motion.a
                                 whileHover={{ scale: 1.1, rotate: 10 }}
                                 href={instagram}
+                                aria-label="Instagram"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="p-3 bg-white/5 rounded-xl hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] transition-all"
@@ -128,21 +129,21 @@ const Footer = ({ data, ui }: { data: any, ui?: any }) => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 0.5, duration: 1 }}
-                    className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6"
+                    className="pt-6 md:pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-6"
                 >
-                    <p className="text-xs font-semibold text-slate-600 uppercase tracking-widest">© 2026 Reactive Clinic Almaty • License #L123456789</p>
-                    <div className="flex gap-10 text-xs font-semibold text-slate-600 uppercase tracking-widest">
+                    <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest md:text-left">© 2026 Reactive Clinic Almaty • License #L123456789</p>
+                    <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs font-semibold text-slate-400 uppercase tracking-widest">
                         <button
                             type="button"
                             onClick={() => setOpenedModal('agreement')}
-                            className="hover:text-white transition-colors"
+                            className="min-h-11 hover:text-white transition-colors"
                         >
                             {uiData.agreement}
                         </button>
                         <button
                             type="button"
                             onClick={() => setOpenedModal('privacy')}
-                            className="hover:text-white transition-colors"
+                            className="min-h-11 hover:text-white transition-colors"
                         >
                             {uiData.privacy}
                         </button>
@@ -165,7 +166,7 @@ const Footer = ({ data, ui }: { data: any, ui?: any }) => {
                             initial={{ opacity: 0, y: 20, scale: 0.97 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 20, scale: 0.97 }}
-                            className="relative w-full max-w-2xl bg-slate-900 border border-white/10 rounded-3xl shadow-2xl p-6 md:p-8"
+                            className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto overscroll-contain bg-slate-900 border border-white/10 rounded-3xl shadow-2xl p-6 md:p-8"
                         >
                             <h3 className="text-xl md:text-2xl font-bold text-white mb-4">{modalTitle}</h3>
                             <p className="text-slate-300 leading-relaxed whitespace-pre-line">{modalBody}</p>

@@ -57,7 +57,7 @@ const syncContentData = (section: string, data: any, otherContent: any) => {
 };
 
 export const useContent = () => {
-    const [language, setLanguage] = useState(() => {
+    const [language, setLanguage] = useState<'ru' | 'en' | 'kz'>(() => {
         const savedLang = localStorage.getItem('clinic_language');
         return (savedLang === 'en' || savedLang === 'ru' || savedLang === 'kz') ? savedLang : 'ru';
     });
@@ -93,6 +93,18 @@ export const useContent = () => {
                         merged.doctors.doctorsList = merged.doctors.doctorsList.map((doctor: any) =>
                             doctor.id === '1771185819924' && !doctor.image
                                 ? { ...doctor, image: defaultIrada.image }
+                                : doctor
+                        );
+                    }
+
+                    // Refresh Eray's experience even when an older admin snapshot is saved.
+                    const defaultEray = currentDefault.doctors?.doctorsList?.find(
+                        (doctor: any) => doctor.id === '1771185819775'
+                    );
+                    if (defaultEray && Array.isArray(merged.doctors?.doctorsList)) {
+                        merged.doctors.doctorsList = merged.doctors.doctorsList.map((doctor: any) =>
+                            doctor.id === defaultEray.id
+                                ? { ...doctor, years: defaultEray.years }
                                 : doctor
                         );
                     }

@@ -18,10 +18,10 @@ const Specialists = ({ data }: { data: any }) => {
         <section
             id="specialists"
             style={{
-                paddingTop: `clamp(180px, 25vh, ${defaultData.padding + 60}px)`,
+                paddingTop: `clamp(3rem, 11vw, ${defaultData.padding + 60}px)`,
                 paddingBottom: `clamp(${defaultData.padding * 0.4}px, 10vh, ${defaultData.padding}px)`
             }}
-            className="relative py-16 md:py-32 bg-white overflow-hidden"
+            className="relative bg-white overflow-hidden"
         >
             <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
                 <FadeIn direction="up" duration={0.8} className="text-center max-w-4xl mx-auto mb-10 md:mb-14">
@@ -31,8 +31,8 @@ const Specialists = ({ data }: { data: any }) => {
                         <span className="h-[1px] w-8 bg-[#007f94]" />
                     </div>
                     <h2
-                        style={{ fontSize: `${defaultData.titleSize}px` }}
-                        className="font-extrabold text-[#0a1e2b] leading-[1.1] tracking-tighter mb-6 md:mb-10 whitespace-pre-line text-[clamp(1.75rem,5vw,1000px)]"
+                        style={{ fontSize: `clamp(1.75rem, 7vw, ${defaultData.titleSize}px)` }}
+                        className="break-words font-extrabold text-[#0a1e2b] leading-[1.1] tracking-tighter mb-6 md:mb-10 whitespace-pre-line"
                     >
                         <HighlightedText text={defaultData.title} />
                     </h2>

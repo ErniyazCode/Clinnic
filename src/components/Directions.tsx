@@ -103,7 +103,7 @@ const Directions = ({ data, ui }: { data: any, ui?: any }) => {
                 </div>
 
                 {/* Grid - 2 columns on Mobile */}
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
                     {items.map((item: any, i: number) => {
                         const Icon = (item.icon && ICON_POOL[item.icon]) ? ICON_POOL[item.icon] : ICONS[i % ICONS.length];
                         const colorKey = COLORS[i % COLORS.length];
@@ -115,7 +115,7 @@ const Directions = ({ data, ui }: { data: any, ui?: any }) => {
                                 delay={i * 0.05}
                                 duration={0.5}
                                 onClick={() => setActiveModal({ ...item, Icon, colorKey })}
-                                className={`group relative p-4 md:p-10 rounded-2xl md:rounded-[2.5rem] border border-slate-100 transition-[box-shadow,border-color,background-color] duration-500 hover:shadow-2xl hover:shadow-slate-200/50 flex flex-col justify-between cursor-pointer ${colorClass}`}
+                                className={`group relative min-w-0 p-3 sm:p-4 lg:p-7 xl:p-10 rounded-2xl md:rounded-[2.5rem] border border-slate-100 transition-[box-shadow,border-color,background-color] duration-500 hover:shadow-2xl hover:shadow-slate-200/50 flex flex-col justify-between cursor-pointer ${colorClass}`}
                             >
                                 {/* Decorative elements */}
                                 <div className="absolute top-3 right-3 md:top-6 md:right-6 opacity-5 group-hover:opacity-20 transition-opacity">
@@ -143,7 +143,7 @@ const Directions = ({ data, ui }: { data: any, ui?: any }) => {
                                                     <CheckCircle2 size={12} className="min-w-[12px] md:w-[14px] md:h-[14px] text-[#007f94] mt-0.5" />
                                                     <span
                                                         style={{ fontSize: `clamp(${Math.max(12, cardDescSize * 0.85)}px, 3.5vw, ${cardDescSize}px)` }}
-                                                        className="leading-snug"
+                                                        className="min-w-0 break-words leading-snug"
                                                     >
                                                         <HighlightedText text={feat} />
                                                     </span>
@@ -155,14 +155,10 @@ const Directions = ({ data, ui }: { data: any, ui?: any }) => {
                                     </div>
                                 </div>
 
-                                <div className="relative z-10 pt-4 md:pt-4 border-t border-slate-200/50 flex items-center justify-between">
-                                    <span className="text-xs md:text-xs font-semibold text-slate-400 uppercase tracking-[0.2em]">{ui?.directions?.moreInfo || 'Подробнее'}</span>
-                                    <Magnetic>
-                                        <button className="w-10 h-10 md:w-10 md:h-10 rounded-full bg-white border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-[#0a1e2b] group-hover:text-white transition-all duration-300">
-                                            <ArrowRight size={18} className="md:w-[18px] md:h-[18px]" />
-                                        </button>
-                                    </Magnetic>
-                                </div>
+                                <button type="button" className="relative z-10 mt-1 flex min-h-11 w-full items-center justify-between gap-1 border-t border-slate-200/50 pt-2 text-left text-xs font-semibold text-[#007080] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007f94]">
+                                    <span className="min-w-0 break-words">{ui?.directions?.moreInfo || 'Подробнее'}</span>
+                                    <ArrowRight aria-hidden="true" size={18} className="shrink-0" />
+                                </button>
                             </FadeIn>
                         );
                     })}
@@ -170,7 +166,7 @@ const Directions = ({ data, ui }: { data: any, ui?: any }) => {
                     {/* Final CTA Card - Takes full width on mobile or 2 cols on tablet */}
                     <FadeIn
                         delay={0.4}
-                        className="bg-[#0a1e2b] rounded-3xl md:rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between text-white relative overflow-hidden group shadow-2xl h-full col-span-2 sm:col-span-2 md:col-span-1"
+                        className="bg-[#0a1e2b] rounded-3xl md:rounded-[2.5rem] p-6 md:p-8 flex flex-col justify-between text-white relative overflow-hidden group shadow-2xl h-full col-span-2 lg:col-span-1"
                     >
                         {/* Decorative background circle */}
                         <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#007f94]/20 rounded-full blur-3xl pointer-events-none" />
@@ -183,11 +179,11 @@ const Directions = ({ data, ui }: { data: any, ui?: any }) => {
 
                         <div className="relative z-10 mt-8 md:mt-12 flex items-center justify-between">
                             <Magnetic>
-                                <a href="#contact" className="px-6 md:px-8 py-3 md:py-3 bg-[#007f94] text-white font-black text-xs md:text-xs uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-xl shadow-[#007f94]/20">
+                                <a href="#contact" className="inline-flex min-h-11 items-center px-4 md:px-6 py-3 bg-[#007f94] text-white font-black text-xs uppercase tracking-widest rounded-xl hover:opacity-90 transition-all shadow-xl shadow-[#007f94]/20">
                                     {ui?.directions?.consultation || 'Консультация'}
                                 </a>
                             </Magnetic>
-                            <ArrowRight size={24} className="md:w-[24px] md:h-[24px] text-white/20 group-hover:text-white transition-colors" />
+                            <ArrowRight aria-hidden="true" size={24} className="hidden shrink-0 text-white/20 group-hover:text-white transition-colors sm:block" />
                         </div>
                     </FadeIn>
                 </div>
